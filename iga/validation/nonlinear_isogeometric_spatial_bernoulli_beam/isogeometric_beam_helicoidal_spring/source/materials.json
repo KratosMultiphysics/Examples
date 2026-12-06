@@ -1,0 +1,26 @@
+{
+  "properties": [{
+    "model_part_name": "IgaModelPart.Beam",
+    "properties_id": 1,
+    "Material": {
+      "name": "Bauer spatial helicoidal spring",
+      "constitutive_law": {
+        "name": "BernoulliBeamElasticConstitutiveLaw"
+      },
+      "Variables": {
+          "CROSS_AREA": 0.007853981633974483,
+          "I_T": 9.817477042468105e-6,
+          "I22": 4.908738521234052e-6,
+          "I33": 4.908738521234052e-6,
+          "YOUNG_MODULUS": 10000000000.0,
+          "POISSON_RATIO": 0.0,
+          "DENSITY": 1.0,
+          "LOCAL_AXIS_ORIENTATION": [
+              [0.0, 0.0, 0.0, 1.0],
+              [1.0, 0.0, 0.0, 1.0]
+          ]
+      },
+      "Tables": {}
+    }
+  }]
+}

@@ -1,0 +1,64 @@
+{
+    "element_condition_list": [
+        {
+            "brep_ids": [
+                2
+            ],
+            "iga_model_part": "Beam",
+            "parameters": {
+                "type": "element",
+                "name": "NonLinearBernoulliBeamElement3D",
+                "shape_function_derivatives_order": 3,
+                "number_of_integration_points_per_span": 4
+            }
+        },
+        {
+            "brep_ids": [
+                2
+            ],
+            "geometry_type": "GeometryCurveNodes",
+            "iga_model_part": "LeftSupport",
+            "parameters": {
+                "local_parameters": [
+                    0
+                ]
+            }
+        },
+        {
+            "brep_ids": [
+                2
+            ],
+            "geometry_type": "GeometryCurveVariationNodes",
+            "iga_model_part": "LeftVariation",
+            "parameters": {
+                "local_parameters": [
+                    0
+                ]
+            }
+        },
+        {
+            "brep_ids": [
+                2
+            ],
+            "geometry_type": "GeometryCurveNodes",
+            "iga_model_part": "RightSupport",
+            "parameters": {
+                "local_parameters": [
+                    1
+                ]
+            }
+        },
+        {
+            "brep_ids": [
+                2
+            ],
+            "geometry_type": "GeometryCurveVariationNodes",
+            "iga_model_part": "RightVariation",
+            "parameters": {
+                "local_parameters": [
+                    1
+                ]
+            }
+        }
+    ]
+}

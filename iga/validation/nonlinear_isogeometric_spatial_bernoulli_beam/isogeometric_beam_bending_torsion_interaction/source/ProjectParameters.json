@@ -1,0 +1,118 @@
+{
+  "problem_data": {
+    "problem_name": "bauer_bending_torsion_interaction",
+    "parallel_type": "OpenMP",
+    "echo_level": 1,
+    "start_time": 0.0,
+    "end_time": 1.0
+  },
+  "solver_settings": {
+    "solver_type": "static",
+    "model_part_name": "IgaModelPart",
+    "domain_size": 3,
+    "echo_level": 1,
+    "buffer_size": 2,
+    "analysis_type": "linear",
+    "model_import_settings": { "input_type": "use_input_model_part" },
+    "material_import_settings": { "materials_filename": "materials.json" },
+    "time_stepping": { "time_step": 1.0 },
+    "rotation_dofs": false,
+    "auxiliary_variables_list": ["ROTATION", "REACTION_MOMENT"],
+    "auxiliary_dofs_list": ["ROTATION_X"],
+    "auxiliary_reaction_list": ["REACTION_MOMENT_X"],
+    "reform_dofs_at_each_step": false,
+    "compute_reactions": true,
+    "move_mesh_flag": false,
+    "linear_solver_settings": { "solver_type": "skyline_lu_factorization" }
+  },
+  "modelers": [
+    {
+      "modeler_name": "CadIoModeler",
+      "Parameters": {
+        "echo_level": 0,
+        "cad_model_part_name": "IgaModelPart",
+        "geometry_file_name": "geometry.cad.json"
+      }
+    },
+    {
+      "modeler_name": "RefinementModeler",
+      "Parameters": {
+        "echo_level": 1,
+        "refinements_file_name": "refinements.iga.json"
+      }
+    },
+    {
+      "modeler_name": "IgaModeler",
+      "Parameters": {
+        "echo_level": 0,
+        "cad_model_part_name": "IgaModelPart",
+        "analysis_model_part_name": "IgaModelPart",
+        "physics_file_name": "physics.iga.json"
+      }
+    }
+  ],
+  "processes": {
+    "additional_processes": [{
+      "kratos_module": "IgaApplication",
+      "python_module": "compute_beam_vectors_process",
+      "Parameters": { "model_part_name": "IgaModelPart.Beam" }
+    }],
+    "dirichlet_process_list": [
+      {
+        "kratos_module": "KratosMultiphysics",
+        "python_module": "assign_vector_variable_process",
+        "Parameters": {
+          "model_part_name": "IgaModelPart.Support",
+          "variable_name": "DISPLACEMENT",
+          "value": [0.0, 0.0, 0.0],
+          "interval": [0.0, "End"]
+        }
+      },
+      {
+        "kratos_module": "KratosMultiphysics",
+        "python_module": "assign_vector_variable_process",
+        "Parameters": {
+          "model_part_name": "IgaModelPart.Support",
+          "variable_name": "ROTATION",
+          "value": [0.0, null, null],
+          "interval": [0.0, "End"]
+        }
+      },
+      {
+        "kratos_module": "KratosMultiphysics",
+        "python_module": "assign_vector_variable_process",
+        "Parameters": {
+          "model_part_name": "IgaModelPart.SupportVariation",
+          "variable_name": "DISPLACEMENT",
+          "value": [0.0, null, 0.0],
+          "interval": [0.0, "End"]
+        }
+      }
+    ],
+    "loads_process_list": [{
+      "kratos_module": "KratosMultiphysics",
+      "python_module": "assign_vector_variable_to_conditions_process",
+      "Parameters": {
+        "model_part_name": "IgaModelPart.Tip",
+        "variable_name": "POINT_LOAD",
+        "value": [0.0, 0.0, 1.0],
+        "interval": [0.0, "End"]
+      }
+    }]
+  },
+  "output_processes": {
+    "output_process_list": [{
+      "kratos_module": "IgaApplication",
+      "python_module": "iga_vtk_output_process",
+      "Parameters": {
+        "model_part_name": "IgaModelPart",
+        "output_file_name": "beam.vtkhdf",
+        "brep_curve_ids": [2],
+        "nodal_solution_step_data_variables": ["DISPLACEMENT", "ROTATION", "REACTION", "REACTION_MOMENT"],
+        "output_refinement_curve": [12],
+        "output_control_type": "step",
+        "output_frequency": 1
+      }
+    }]
+  }
+}

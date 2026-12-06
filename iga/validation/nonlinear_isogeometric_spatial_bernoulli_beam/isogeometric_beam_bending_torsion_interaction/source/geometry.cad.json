@@ -1,0 +1,24 @@
+{
+  "tolerances": { "model_tolerance": 1e-10 },
+  "version_number": 1,
+  "breps": [{
+    "brep_id": 1,
+    "faces": [],
+    "edges": [{
+      "brep_id": 2,
+      "3d_curve": {
+        "degree": 2,
+        "knot_vector": [0, 0, 0, 1, 1, 1],
+        "active_range": [0, 1],
+        "control_points": [
+          [1, [1.0, 0.0, 0.0, 1.0]],
+          [2, [1.0, 1.0, 0.0, 0.7071067811865476]],
+          [3, [0.0, 1.0, 0.0, 1.0]]
+        ]
+      },
+      "topology": [],
+      "embedded_points": []
+    }],
+    "vertices": []
+  }]
+}

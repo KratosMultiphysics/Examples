@@ -1,0 +1,28 @@
+{
+    "properties": [
+        {
+            "model_part_name": "IgaModelPart.Beam",
+            "properties_id": 1,
+            "Material": {
+                "name": "Bauer shallow arch",
+                "constitutive_law": {
+                    "name": "BernoulliBeamElasticConstitutiveLaw"
+                },
+                "Variables": {
+                    "CROSS_AREA": 0.1875,
+                    "I_T": 0.002197265625,
+                    "I22": 0.00054931640625,
+                    "I33": 0.015625,
+                    "YOUNG_MODULUS": 10000000.0,
+                    "POISSON_RATIO": 0.0,
+                    "DENSITY": 1.0,
+                    "LOCAL_AXIS_ORIENTATION": [
+                        [0.0, 0.0, 0.0, 1.0],
+                        [1.0, 0.0, 0.0, 1.0]
+                    ]
+                },
+                "Tables": {}
+            }
+        }
+    ]
+}

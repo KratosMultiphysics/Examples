@@ -1,0 +1,24 @@
+{
+  "properties": [{
+    "model_part_name": "IgaModelPart.Beam",
+    "properties_id": 1,
+    "Material": {
+      "name": "Bauer quadrant beam",
+      "constitutive_law": { "name": "BernoulliBeamElasticConstitutiveLaw" },
+      "Variables": {
+        "CROSS_AREA": 0.001,
+        "I_T": 3.333333333333334e-8,
+        "I22": 8.333333333333335e-9,
+        "I33": 8.333333333333335e-7,
+        "YOUNG_MODULUS": 1.999e8,
+        "POISSON_RATIO": 0.25,
+        "DENSITY": 1.0,
+        "LOCAL_AXIS_ORIENTATION": [
+          [0.0, 0.0, 0.0, 1.0],
+          [1.0, 0.0, 0.0, 1.0]
+        ]
+      },
+      "Tables": {}
+    }
+  }]
+}
