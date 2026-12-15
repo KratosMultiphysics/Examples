@@ -1,0 +1,151 @@
+{
+    "problem_data": {
+        "problem_name": "scordelis_lo_roof_thb",
+        "echo_level": 0,
+        "parallel_type": "OpenMP",
+        "start_time": 0,
+        "end_time": 0.1
+    },
+    "solver_settings": {
+        "model_part_name": "IgaModelPart",
+        "domain_size": 3,
+        "echo_level": 0,
+        "buffer_size": 2,
+        "analysis_type": "linear",
+        "model_import_settings": {
+            "input_type": "use_input_model_part"
+        },
+        "material_import_settings": {
+            "materials_filename": "materials.json"
+        },
+        "time_stepping": {
+            "time_step": 0.1
+        },
+        "rotation_dofs": false,
+        "reform_dofs_at_each_step": false,
+        "line_search": false,
+        "compute_reactions": true,
+        "block_builder": true,
+        "clear_storage": false,
+        "move_mesh_flag": true,
+        "convergence_criterion": "residual_criterion",
+        "displacement_relative_tolerance": 0.0001,
+        "displacement_absolute_tolerance": 1e-09,
+        "residual_relative_tolerance": 0.0001,
+        "residual_absolute_tolerance": 1e-15,
+        "max_iteration": 50,
+        "solver_type": "static",
+        "linear_solver_settings": {
+            "solver_type": "LinearSolversApplication.sparse_lu"
+        },
+        "auxiliary_variables_list": [],
+        "auxiliary_dofs_list": [],
+        "auxiliary_reaction_list": []
+    },
+    "modelers": [
+        {
+            "modeler_name": "CadIoModeler",
+            "Parameters": {
+                "cad_model_part_name": "IgaModelPart",
+                "geometry_file_name": "geometry.cad.json",
+                "local_ref_file_name": "local_refinement.json"
+            }
+        },
+        {
+            "modeler_name": "RefinementModeler",
+            "Parameters": {
+                "echo_level": 0,
+                "refinements_file_name": "refinements.iga.json"
+            }
+        },
+        {
+            "modeler_name": "IgaModeler",
+            "Parameters": {
+                "cad_model_part_name": "IgaModelPart",
+                "analysis_model_part_name": "IgaModelPart",
+                "physics_file_name": "physics.iga.json"
+            }
+        }
+    ],
+    "processes": {
+        "dirichlet_process_list": [
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "IgaModelPart.Support_1",
+                    "variable_name": "DISPLACEMENT",
+                    "constrained": [false, true, true],
+                    "value": [null, 0.0, 0.0],
+                    "interval": [0.0, "End"]
+                }
+            },
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "IgaModelPart.Support_2",
+                    "variable_name": "DISPLACEMENT",
+                    "constrained": [false, true, true],
+                    "value": [null, 0.0, 0.0],
+                    "interval": [0.0, "End"]
+                }
+            },
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "IgaModelPart.Support_3",
+                    "variable_name": "DISPLACEMENT",
+                    "constrained": [true, false, false],
+                    "value": [0.0, null, null],
+                    "interval": [0.0, "End"]
+                }
+            }
+        ],
+        "additional_processes_list": [],
+        "neumann_process_list": [
+            {
+                "python_module": "assign_vector_variable_to_conditions_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "IgaModelPart.Load_5",
+                    "variable_name": "SURFACE_LOAD",
+                    "value": [0, 0, -90.0],
+                    "interval": [0, "End"]
+                }
+            }
+        ]
+    },
+    "output_processes": {
+        "iga_vtk_output": [
+            {
+                "python_module": "iga_vtk_output_process",
+                "kratos_module": "KratosMultiphysics.IgaApplication",
+                "Parameters": {
+                    "model_part_name": "IgaModelPart",
+                    "brep_surface_ids": [2],
+                    "nodal_solution_step_data_variables": ["DISPLACEMENT"],
+                    "output_control_type": "step",
+                    "output_frequency": 1,
+                    "output_file_name": "vtk_output/scordelis_lo_roof_thb",
+                    "output_refinement_surface": [2, 2]
+                }
+            }
+        ],
+        "iga_bezier_vtu_output": [
+            {
+                "python_module": "iga_bezier_vtu_output_process",
+                "kratos_module": "KratosMultiphysics.IgaApplication",
+                "Parameters": {
+                    "model_part_name": "IgaModelPart",
+                    "brep_surface_ids": [2],
+                    "nodal_solution_step_data_variables": ["DISPLACEMENT"],
+                    "output_control_type": "step",
+                    "output_frequency": 1,
+                    "output_file_name": "bezier_output/scordelis_lo_roof_thb"
+                }
+            }
+        ]
+    }
+}

@@ -12,6 +12,7 @@ The Examples are continuously updated and extended
 - [3D Laplacian on an Embedded Cube with SBM](https://github.com/KratosMultiphysics/Examples/blob/master/iga/use_cases/laplacian_3d_cube_sbm/README.md)
 - [2D Turek CFD transient SBM example](https://github.com/KratosMultiphysics/Examples/tree/master/iga/use_cases/turek_2d_sbm/README.md)
 - [3D CFD steady and transient SBM example](https://github.com/KratosMultiphysics/Examples/blob/master/iga/use_cases/toyota_3d_sbm/README.md)
+- [Scordelis-Lo Roof with THB Local Refinement](https://github.com/KratosMultiphysics/Examples/blob/master/iga/use_cases/scordelis_lo_roof_thb/README.md)
 
 ## Validation Cases
 - [Buckling Analysis - Single Patch - Cantilever Beam](https://github.com/KratosMultiphysics/Examples/blob/master/iga/validation/buckling_analysis_single_patch_cantilever_beam/README.md)
