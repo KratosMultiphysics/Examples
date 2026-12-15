@@ -1,9 +1,7 @@
 {
     "refinements": [
         {
-            "brep_ids": [
-                2
-            ],
+            "brep_ids": [2],
             "geometry_type": "NurbsSurface",
             "model_part_name": "IgaModelPart",
             "parameters": {

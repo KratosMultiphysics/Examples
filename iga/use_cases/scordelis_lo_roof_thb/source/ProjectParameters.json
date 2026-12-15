@@ -75,20 +75,9 @@
                 "Parameters": {
                     "model_part_name": "IgaModelPart.Support_1",
                     "variable_name": "DISPLACEMENT",
-                    "constrained": [
-                        false,
-                        true,
-                        true
-                    ],
-                    "value": [
-                        null,
-                        0.0,
-                        0.0
-                    ],
-                    "interval": [
-                        0.0,
-                        "End"
-                    ]
+                    "constrained": [false, true, true],
+                    "value": [null, 0.0, 0.0],
+                    "interval": [0.0, "End"]
                 }
             },
             {
@@ -97,20 +86,9 @@
                 "Parameters": {
                     "model_part_name": "IgaModelPart.Support_2",
                     "variable_name": "DISPLACEMENT",
-                    "constrained": [
-                        false,
-                        true,
-                        true
-                    ],
-                    "value": [
-                        null,
-                        0.0,
-                        0.0
-                    ],
-                    "interval": [
-                        0.0,
-                        "End"
-                    ]
+                    "constrained": [false, true, true],
+                    "value": [null, 0.0, 0.0],
+                    "interval": [0.0, "End"]
                 }
             },
             {
@@ -119,20 +97,9 @@
                 "Parameters": {
                     "model_part_name": "IgaModelPart.Support_3",
                     "variable_name": "DISPLACEMENT",
-                    "constrained": [
-                        true,
-                        false,
-                        false
-                    ],
-                    "value": [
-                        0.0,
-                        null,
-                        null
-                    ],
-                    "interval": [
-                        0.0,
-                        "End"
-                    ]
+                    "constrained": [true, false, false],
+                    "value": [0.0, null, null],
+                    "interval": [0.0, "End"]
                 }
             }
         ],
@@ -144,15 +111,8 @@
                 "Parameters": {
                     "model_part_name": "IgaModelPart.Load_5",
                     "variable_name": "SURFACE_LOAD",
-                    "value": [
-                        0,
-                        0,
-                        -90.0
-                    ],
-                    "interval": [
-                        0,
-                        "End"
-                    ]
+                    "value": [0, 0, -90.0],
+                    "interval": [0, "End"]
                 }
             }
         ]
@@ -164,19 +124,12 @@
                 "kratos_module": "KratosMultiphysics.IgaApplication",
                 "Parameters": {
                     "model_part_name": "IgaModelPart",
-                    "brep_surface_ids": [
-                        2
-                    ],
-                    "nodal_solution_step_data_variables": [
-                        "DISPLACEMENT"
-                    ],
+                    "brep_surface_ids": [2],
+                    "nodal_solution_step_data_variables": ["DISPLACEMENT"],
                     "output_control_type": "step",
                     "output_frequency": 1,
                     "output_file_name": "vtk_output/scordelis_lo_roof_thb",
-                    "output_refinement_surface": [
-                        2,
-                        2
-                    ]
+                    "output_refinement_surface": [2, 2]
                 }
             }
         ],
@@ -186,12 +139,8 @@
                 "kratos_module": "KratosMultiphysics.IgaApplication",
                 "Parameters": {
                     "model_part_name": "IgaModelPart",
-                    "brep_surface_ids": [
-                        2
-                    ],
-                    "nodal_solution_step_data_variables": [
-                        "DISPLACEMENT"
-                    ],
+                    "brep_surface_ids": [2],
+                    "nodal_solution_step_data_variables": ["DISPLACEMENT"],
                     "output_control_type": "step",
                     "output_frequency": 1,
                     "output_file_name": "bezier_output/scordelis_lo_roof_thb"
