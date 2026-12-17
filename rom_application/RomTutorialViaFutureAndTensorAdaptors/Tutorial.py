@@ -184,8 +184,9 @@ class KratosHelper():
         # Instantiate a linear solver, then solve the system
         solver = KM.Future.SkylineLUFactorizationSolver()
         eff_lin_sys = self.strategy_data.GetEffectiveLinearSystem()
-        solver.PerformSolutionStep(eff_lin_sys)
-        solver.FinalizeSolutionStep(eff_lin_sys)
+        solver.InitializeSolution(eff_lin_sys)
+        solver.PerformSolution(eff_lin_sys)
+        solver.FinalizeSolution(eff_lin_sys)
 
         # Get the resulting displacements vector as our result
         eff_dx = eff_lin_sys.GetVector(KM.Future.DenseVectorTag.Dx)
